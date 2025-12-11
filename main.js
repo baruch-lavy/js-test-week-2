@@ -168,16 +168,17 @@ function analyzeMarketTrends() {
 
     const mostVolatileStock =  volatiles.sort((a,b) => b.change - a.change)[0]
 
-    const categoryChanges = {}
+    // const categoryChanges = {}
 
-    volatiles.forEach((volatile) => {
-        if (Object.hasOwn(categoryChanges,volatile.name)) {
-            categoryChanges[volatile.name].changes.push(volatile.change)
-        } else {
-            categoryChanges[volatile.name]['changes'] = []
-        }
-    })
-    console.log(categoryChanges);
+    // volatiles.forEach((volatile) => {
+    //     if (Object.hasOwn(categoryChanges,volatile.name)) {
+    //         categoryChanges[volatile.name].changes.push(volatile.change)
+    //     } else {
+    //         categoryChanges[volatile.name]
+    //         categoryChanges[volatile.name].changes = []
+    //     }
+    // })
+    // console.log(categoryChanges);
 
     return {
         topIncreasingStocks: topGrowths,
