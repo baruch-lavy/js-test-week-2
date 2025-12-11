@@ -54,18 +54,25 @@ function OperateOnStock(operation, identifier) {
         const currentPrice = stockMarket.stocks[stockIdx].currentPrice;
         stockMarket.stocks[stockIdx].previousPrices.push(currentPrice);
         stockMarket.stocks[stockIdx].currentPrice *= 1.05;
+        console.log('availableStocks was updated and price of this stock is up by 5 % \n');
         const category = stockMarket.stocks[stockIdx].category;
         stockMarket.stocks.forEach((stock) => {
-          if (stock.category === category && (stock.id != identifier && stock.name != identifier)) {
+          if (
+            stock.category === category &&
+            stock.id != identifier &&
+            stock.name != identifier
+          ) {
             const currentPrice = stock.currentPrice;
             stock.previousPrices.push(currentPrice);
             stock.currentPrice *= 1.01;
           }
         });
+        console.log('price of all the stocks of the same category is up by 1 % \n');
       }
     } else {
       stockMarket.stocks[stockIdx].availableStocks += amount;
       stockMarket.stocks[stockIdx].currentPrice *= 0.95;
+      console.log('availableStocks was updated and price of this stock is down by 5 % \n');
       const category = stockMarket.stocks[stockIdx].category;
       stockMarket.stocks.forEach((stock) => {
         if (stock.category === category) {
@@ -73,53 +80,62 @@ function OperateOnStock(operation, identifier) {
           stock.previousPrices.push(currentPrice);
           stock.currentPrice *= 0.99;
         }
-      });
+      })
+      console.log('price of all the stocks of the same category is down by 1 % \n');
     }
   }
 }
 
 function test(identifier, category = null) {
   if (!category) {
-    console.log( 'Test',
+    console.log(
+      "Test",
       stockMarket.stocks.find((stock) => {
         return stock.name === identifier || stock.id === identifier;
       })
     );
   } else {
-    console.log( 'Test',
-      stockMarket.stocks.filter((stock) => {
-        return stock.category === category;
-      }).slice(0,5)
+    console.log(
+      "Test",
+      stockMarket.stocks
+        .filter((stock) => {
+          return stock.category === category;
+        })
+        .slice(0, 5)
     );
   }
 }
 
-
-
 function userMenu() {
-    console.log('WELCOME TO THE STOCKS MARKET');
-    const userChoose = Number(input('You can choose what to do - 1.Search for a stock by name or id 2.Show all stocks above or below a given price 3.Buy or sell a stock 4.Exit : '));
+  console.log("WELCOME TO THE STOCKS MARKET");
 
+  let active = true;
+  while (active) {
+    const userChoose = Number(
+      input(
+        "You can choose what to do -  \n 1.Search for a stock by name or id \n 2.Show all stocks above or below a given price \n 3.Buy or sell a stock \n 4.Exit \n Enter your action  (1 to 4): "
+      )
+    );
     if (userChoose > 0 && userChoose <= 4) {
-        if (userChoose === 1) {
-            const identifier = input('Enter identifier: ')
-            console.log(searchStock(identifier))
-        } else if (userChoose === 2) {
-            const price = Number(input('Enter the price: '))
-            const above = Number(input('1 is above , 0 is below: '))
-            if (above === 0 || above === 1) {
-                console.log(filterStocksByPrice(price,above))
-            }
-        } else if (userChoose === 3) {
-            const operation = input('Enter the operation (buy or sell): ')
-            const identifier = input('Enter identifier: ')
-            test(identifier)
-            OperateOnStock(operation,identifier)
-            test(identifier)
-        } else if (userChoose === 4) {
-            console.log('Bye Bye');
+      if (userChoose === 1) {
+        const identifier = input("Enter identifier: ");
+        console.log(searchStock(identifier));
+      } else if (userChoose === 2) {
+        const price = Number(input("Enter the price: "));
+        const above = Number(input("1 is above , 0 is below: "));
+        if (above === 0 || above === 1) {
+          console.log(filterStocksByPrice(price, above));
         }
+      } else if (userChoose === 3) {
+        const operation = input("Enter the operation (buy or sell): ");
+        const identifier = input("Enter identifier: ");
+        OperateOnStock(operation, identifier);
+      } else if (userChoose === 4) {
+        console.log('Bye Bye');
+        active = false
+      }
     }
+  }
 }
 
-userMenu()
+userMenu();
