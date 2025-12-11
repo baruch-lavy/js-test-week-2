@@ -78,24 +78,48 @@ function OperateOnStock(operation, identifier) {
   }
 }
 
-test("v3b9qte");
-test("v3b9qte", "green energy");
-OperateOnStock("buy", "v3b9qte");
-test("v3b9qte");
-test("v3b9qte", "green energy");
-
 function test(identifier, category = null) {
   if (!category) {
-    console.log(
+    console.log( 'Test',
       stockMarket.stocks.find((stock) => {
         return stock.name === identifier || stock.id === identifier;
       })
     );
   } else {
-    console.log(
+    console.log( 'Test',
       stockMarket.stocks.filter((stock) => {
         return stock.category === category;
       }).slice(0,5)
     );
   }
 }
+
+
+
+function userMenu() {
+    console.log('WELCOME TO THE STOCKS MARKET');
+    const userChoose = Number(input('You can choose what to do - 1.Search for a stock by name or id 2.Show all stocks above or below a given price 3.Buy or sell a stock 4.Exit : '));
+
+    if (userChoose > 0 && userChoose <= 4) {
+        if (userChoose === 1) {
+            const identifier = input('Enter identifier: ')
+            console.log(searchStock(identifier))
+        } else if (userChoose === 2) {
+            const price = Number(input('Enter the price: '))
+            const above = Number(input('1 is above , 0 is below: '))
+            if (above === 0 || above === 1) {
+                console.log(filterStocksByPrice(price,above))
+            }
+        } else if (userChoose === 3) {
+            const operation = input('Enter the operation (buy or sell): ')
+            const identifier = input('Enter identifier: ')
+            test(identifier)
+            OperateOnStock(operation,identifier)
+            test(identifier)
+        } else if (userChoose === 4) {
+            console.log('Bye Bye');
+        }
+    }
+}
+
+userMenu()
