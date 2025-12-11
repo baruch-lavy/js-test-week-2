@@ -38,7 +38,7 @@ function OperateOnStock(operation, identifier) {
     return stock.name === identifier || stock.id === identifier;
   });
   if (!(stockIdx >= 0)) {
-    console.log("Invalid identifier");
+    console.log("Invalid identifier \n");
     return;
   } else {
     const amount = Number(
@@ -47,7 +47,7 @@ function OperateOnStock(operation, identifier) {
     if (operation === "buy") {
       const availble = stockMarket.stocks[stockIdx].availableStocks;
       if (availble - amount < 0) {
-        console.log("Not enough stocks availble");
+        console.log("Not enough stocks availble \n");
         return;
       } else {
         stockMarket.stocks[stockIdx].availableStocks -= amount;
@@ -83,6 +83,8 @@ function OperateOnStock(operation, identifier) {
       })
       console.log('price of all the stocks of the same category is down by 1 % \n');
     }
+    const date = new Date
+    stockMarket.lastUpdated = date.getTime()
   }
 }
 
@@ -139,3 +141,47 @@ function userMenu() {
 }
 
 userMenu();
+console.log(analyzeMarketTrends());
+
+
+function analyzeMarketTrends() {
+    const growths = [] 
+    stockMarket.stocks.forEach((stock) => {
+        if (stock.previousPrices.length) {
+            const growth = stock.currentPrice - stock.previousPrices[0]
+            growths.push({name:stock.name,growth:growth})
+        }
+    })
+    const topGrowths = growths.sort((a,b) => b.growth - a.growth).slice(0,3)
+    const topDecreasing = growths.sort((a,b) => a.growth - b.growth).slice(0,3)
+
+    const volatiles = []
+    stockMarket.stocks.forEach((stock) => {
+        if (stock.previousPrices.length) {
+            const prices = [...stock.previousPrices,stock.currentPrice]
+            const max = Math.max(...prices)
+            const min = Math.min(...prices)
+            const change = max - min
+            volatiles.push({name:stock.name,change:change})
+        }
+    })
+
+    const mostVolatileStock =  volatiles.sort((a,b) => b.change - a.change)[0]
+
+    const categoryChanges = {}
+
+    volatiles.forEach((volatile) => {
+        if (Object.hasOwn(categoryChanges,volatile.name)) {
+            categoryChanges[volatile.name].changes.push(volatile.change)
+        } else {
+            categoryChanges[volatile.name]['changes'] = []
+        }
+    })
+    console.log(categoryChanges);
+
+    return {
+        topIncreasingStocks: topGrowths,
+        topDecreasingStocks:topDecreasing,
+        mostVolatile:mostVolatileStock
+    }
+}
